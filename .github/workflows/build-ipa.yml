@@ -61,9 +61,7 @@ jobs:
             -configuration Release \
             -archivePath $RUNNER_TEMP/App.xcarchive \
             -sdk iphoneos \
-            CODE_SIGN_STYLE=Manual \
-            CODE_SIGN_IDENTITY="iPhone Distribution" \
-            PROVISIONING_PROFILE_SPECIFIER="e296adc12bf8495a8592185a17a981ff" \
+            CODE_SIGN_STYLE=Automatic \
             DEVELOPMENT_TEAM=VKQ334H4PG
 
       - name: 导出 IPA（AdHoc）
