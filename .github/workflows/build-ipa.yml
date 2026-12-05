@@ -22,6 +22,15 @@ jobs:
         working-directory: ios/App
         run: pod install --repo-update
 
+      - name: 从密钥恢复证书
+        env:
+          P12_B64: ${{ secrets.P12_B64 }}
+          PROV_B64: ${{ secrets.PROV_B64 }}
+        run: |
+          mkdir -p certs
+          echo "$P12_B64" | base64 --decode > certs/dist.p12
+          echo "$PROV_B64" | base64 --decode > certs/dist.mobileprovision
+
       - name: 导入签名证书到钥匙串
         env:
           P12_PASSWORD: '123456'
@@ -31,7 +40,7 @@ jobs:
           security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
           security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
           security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
-          security import certs/youwangqiu.p12 -k "$KEYCHAIN_PATH" \
+          security import certs/dist.p12 -k "$KEYCHAIN_PATH" \
             -P "$P12_PASSWORD" -A -T /usr/bin/codesign
           security set-key-partition-list -S apple-tool:,apple:,codesign: \
             -s -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
@@ -40,7 +49,7 @@ jobs:
       - name: 安装描述文件
         run: |
           mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles
-          cp certs/youwangqiu.mobileprovision \
+          cp certs/dist.mobileprovision \
             ~/Library/MobileDevice/Provisioning\ Profiles/build.mobileprovision
 
       - name: 归档（Archive）
