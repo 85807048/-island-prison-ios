@@ -2,6 +2,6 @@ name: 诊断测试
 on: workflow_dispatch
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: macos-14
     steps:
-      - run: echo "你好，测试成功"
+      - run: echo "Mac编译机测试成功"; sw_vers
