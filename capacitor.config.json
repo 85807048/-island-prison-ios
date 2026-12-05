@@ -1,0 +1,11 @@
+{
+  "appId": "apple.7nwxxy77xl.sign",
+  "appName": "囚岛·生存",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": true,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  }
+}

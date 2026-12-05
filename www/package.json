@@ -1,0 +1,13 @@
+{
+  "name": "neon-strike-online",
+  "version": "2.0.0",
+  "description": "NEON STRIKE - Online Battle Royale",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
