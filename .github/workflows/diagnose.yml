@@ -1,0 +1,7 @@
+name: 诊断测试
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "你好，测试成功"
